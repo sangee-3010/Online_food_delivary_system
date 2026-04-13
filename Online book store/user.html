@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+</head>
+<body>
+
+<h2>User Dashboard</h2>
+
+<h3>Search Books</h3>
+<input id="search" placeholder="Search by name" onkeyup="searchBooks()">
+
+<h3>Books</h3>
+<ul id="books"></ul>
+
+<button onclick="goCart()">Go to Cart</button>
+<button onclick="goHistory()">Order History</button>
+<button onclick="logout()">Logout</button>
+
+<script>
+let books = JSON.parse(localStorage.getItem("books")) || [];
+let filteredBooks = [...books];
+
+function showBooks() {
+    let list = document.getElementById("books");
+    list.innerHTML = "";
+
+    filteredBooks.forEach((b, i) => {
+        let li = document.createElement("li");
+        li.innerText = b.name + " - " + b.amt + " - " + b.desc;
+
+        let btn = document.createElement("button");
+        btn.innerText = "Add";
+        btn.onclick = () => addToCart(b); // pass object directly
+
+        li.appendChild(btn);
+        list.appendChild(li);
+    });
+}
+
+function searchBooks() {
+    let key = document.getElementById("search").value.toLowerCase();
+
+    filteredBooks = books.filter(b =>
+        b.name.toLowerCase().includes(key)
+    );
+
+    showBooks();
+}
+
+function addToCart(book) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(book);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Added to cart");
+}
+
+function goCart() {
+    window.location = "cart.html";
+}
+
+function goHistory() {
+    window.location = "history.html";
+}
+
+function logout() {
+    window.location = "login.html";
+}
+
+showBooks();
+</script>
+
+</body>
+</html>

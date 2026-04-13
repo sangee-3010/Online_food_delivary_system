@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<h3>Add Book</h3>
+Name: <input id="name"><br>
+Amount: <input id="amt"><br>
+Description: <input id="desc"><br>
+<button onclick="addBook()">Add</button>
+
+<h3>Books</h3>
+<ul id="books"></ul>
+
+<h3>Orders</h3>
+<ul id="orders"></ul>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+let books = JSON.parse(localStorage.getItem("books")) || [];
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+// ADD BOOK
+function addBook() {
+    let b = {
+        name: document.getElementById("name").value,
+        amt: document.getElementById("amt").value,
+        desc: document.getElementById("desc").value
+    };
+
+    books.push(b);
+    localStorage.setItem("books", JSON.stringify(books));
+    showBooks();
+}
+
+// SHOW BOOKS + REMOVE
+function showBooks() {
+    let booksList = document.getElementById("books");
+    booksList.innerHTML = "";
+
+    for (let i = 0; i < books.length; i++) {
+        let li = document.createElement("li");
+
+        li.innerText = books[i].name + " - " + books[i].amt + " - " + books[i].desc;
+
+        let btn = document.createElement("button");
+        btn.innerText = "Remove";
+
+        btn.onclick = function() {
+            books.splice(i, 1);
+            localStorage.setItem("books", JSON.stringify(books));
+            showBooks();
+        };
+
+        li.appendChild(btn);
+        booksList.appendChild(li);
+    }
+}
+
+// SHOW ORDERS
+function showOrders() {
+    let list = document.getElementById("orders");
+    list.innerHTML = "";
+
+    for (let i = 0; i < orders.length; i++) {
+        let li = document.createElement("li");
+        li.innerText = orders[i].user + " bought " + orders[i].items.length + " items";
+        list.appendChild(li);
+    }
+}
+
+// LOGOUT
+function logout() {
+    window.location = "login.html";
+}
+
+// LOAD DATA
+showBooks();
+showOrders();
+</script>
+
+</body>
+</html>

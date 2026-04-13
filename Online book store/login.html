@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+
+<h2>Login</h2>
+
+Username: <input type="text" id="username"><br><br>
+Password: <input type="password" id="password"><br><br>
+
+<button onclick="login()">Login</button>
+<p id="error"></p>
+
+<script>
+let users = {
+    "admin": {password: "admin123", role: "admin"},
+    "user": {password: "user123", role: "user"}
+};
+
+let attempts = 0;
+
+function login() {
+    let u = username.value;
+    let p = password.value;
+
+    if (attempts >= 3) {
+        error.innerText = "Account locked!";
+        return;
+    }
+
+    if (users[u] && users[u].password === p) {
+        localStorage.setItem("currentUser", u);
+        localStorage.setItem("attempts", 0);
+
+        if (users[u].role === "admin")
+            window.location = "admin.html";
+        else
+            window.location = "user.html";
+    } else {
+        attempts++;
+        error.innerText = "Wrong! Attempts: " + attempts;
+    }
+}
+</script>
+
+</body>
+</html>

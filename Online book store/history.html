@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History</title>
+</head>
+<body>
+
+<h2>Order History</h2>
+
+<ul id="history"></ul>
+
+<button onclick="back()">Back</button>
+
+<script>
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let user = localStorage.getItem("currentUser");
+
+function showHistory() {
+    let list = document.getElementById("history");
+    list.innerHTML = "";
+
+    for (let i = 0; i < orders.length; i++) {
+        if (orders[i].user == user) {
+            let li = document.createElement("li");
+            li.innerText = "Items bought: " + orders[i].items.length;
+            list.appendChild(li);
+        }
+    }
+}
+
+
+function back() {
+    window.location = "user.html";
+}
+
+showHistory();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+</head>
+<body>
+
+<h2>Cart</h2>
+
+<ul id="cart"></ul>
+
+<p id="total"></p>
+
+<button onclick="pay()">Pay</button>
+<button onclick="back()">Back</button>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function showCart() {
+    let list = document.getElementById("cart");
+    list.innerHTML = "";
+
+    let total = 0;
+
+    for (let i = 0; i < cart.length; i++) {
+        let li = document.createElement("li");
+        li.innerText = cart[i].name + " - " + cart[i].amt;
+
+        total = total + Number(cart[i].amt);
+
+        // remove button
+        let btn = document.createElement("button");
+        btn.innerText = "Remove";
+
+        btn.onclick = function() {
+            cart.splice(i, 1); // remove item
+            localStorage.setItem("cart", JSON.stringify(cart));
+            showCart(); // refresh
+        };
+
+        li.appendChild(btn);
+        list.appendChild(li);
+    }
+
+    document.getElementById("total").innerText = "Total = " + total;
+}
+
+function pay() {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    let user = localStorage.getItem("currentUser");
+
+    orders.push({user: user, items: cart});
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    localStorage.removeItem("cart");
+
+    alert("Payment Done");
+    window.location = "user.html";
+}
+
+function back() {
+    window.location = "user.html";
+}
+
+showCart();
+</script>
+
+</body>
+</html>
