@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>User page</title>
+    </head>
+    <body>
+        <h3>Movies</h3>
+        <div id="movies"></div>
+
+        <h3>Cart</h3>
+        <div id="cart"></div>
+
+        <button onclick="pay()">Pay</button>
+
+        <h3>Orders</h3>
+        <div id="orders"></div>
+
+        <script>
+            let movies=JSON.parse(localStorage.getItem("movies"))||[];
+            let cart=JSON.parse(localStorage.getItem("cart"))||[];
+            let orders=JSON.parse(localStorage.getItem("orders"))||[];
+
+            function showMovies(){
+                let data="";
+
+                for(let i=0;i<movies.length;i++){
+                    data+=movies[i].name+" "+movies[i].price;
+                    data+="<button onclick='addCart("+i+")'>Book</button><br>";
+                }
+                document.getElementById("movies").innerHTML=data;
+            }
+
+            function addCart(i){
+                cart.push(movies[i]);
+                localStorage.setItem("cart",JSON.stringify(cart));
+                showCart();
+            }
+
+            function showCart(){
+                let data="";
+
+                for(let i=0;i<cart.length;i++){
+                    data+=cart[i].name+"<br>";
+                }
+                document.getElementById("cart").innerHTML=data;
+            }
+
+            function pay(){
+                orders=orders.concat(cart);
+                localStorage.setItem("orders",JSON.stringify(orders));
+                cart=[]
+                localStorage.setItem("cart",JSON.stringify(cart));
+
+                showCart();
+                showOrders();
+            }
+
+            function showOrders(){
+                let data="";
+
+                for(let i=0;i<orders.length;i++){
+                    data+=orders[i].name+"<br>";
+                }
+                document.getElementById("orders").innerHTML=data;
+            }
+            showMovies();
+            showCart();
+            showOrders();
+
+        </script>
+
+    </body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Admin page</title>
+    </head>
+    <body>
+        <h3>Admin Dashboard</h3>
+
+        <input id="name" placeholder="Movie Name"><br><br>
+        <input id="price" placeholder="Price"><br><br>
+        <input id="desc" placeholder="Description"><br><br>
+
+        <button onclick="addMovie()">Add Movie</button>
+
+        <h3>Movies</h3>
+        <div id="movies"></div>
+        
+        <h3>Orders</h3>
+        <div id="orders"></div>
+
+        <script>
+            let movies=JSON.parse(localStorage.getItem("movies"))||[];
+            let orders=JSON.parse(localStorage.getItem("orders"))||[];
+
+            function addMovie(){
+                let n=document.getElementById("name").value;
+                let p=document.getElementById("price").value;
+                let d=document.getElementById("desc").value;
+
+                let obj={name:n,price:p,desc:d};
+
+                movies.push(obj);
+                localStorage.setItem("movies",JSON.stringify(movies));
+                showMovies();
+            }
+
+            function showMovies(){
+                let data="";
+                for (let i=0;i<movies.length;i++){
+                    data+=movies[i].name+" "+movies[i].price;
+                    data+="<button onclick='delMovie("+i+")'>Delete</button><br>";
+                }
+                document.getElementById("movies").innerHTML=data;
+            }
+
+            function delMovie(i){
+                movies.splice(i,1);
+                localStorage.setItem("movies",JSON.stringify(movies));
+                showMovies();
+            }
+
+            function showOrders(){
+                let data="";
+                for(let i=0;i<orders.length;i++){
+                    data+=orders[i].name+"<br>";
+                }
+                document.getElementById("orders").innerHTML=data;
+            }
+
+            showMovies();
+            showOrders();
+        </script>
+    </body>
+</html>

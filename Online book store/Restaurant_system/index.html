@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Food Order</title>
+    </head>
+    <body>
+        <h2>Restaurant Menu</h2>
+        <label>Select Item:</label>
+        <select id="item" onchange="setPrice()">
+            <option value="">--Select--</option>
+            <option value="100">Burger</option>
+            <option value="150">Pizza</option>
+            <option value="80">Sandwich</option>
+        </select><br><br>
+
+        <label>Price:</label>
+        <input type="number" id="price" readonly><br><br>
+
+        <label>Quantity:</label>
+        <input type="number" id="qty"><br><br>
+
+        <label>Delivery Charge:</label>
+        <input type="number" id="delivery" value="50"><br><br>
+
+        <button onclick="calculate()">Place Order</button>
+        <p id="errror" style="color:red;"></p>
+
+        <script>
+            function setPrice(){
+                let price=document.getElementById("item").value;
+                document.getElementById("price").value=price;
+            }
+
+            function calculate(){
+                let price=parseFloat(document.getElementById("price").value);
+                let qty=parseInt(document.getElementById("qty").value);
+                let delivery=parseFloat(document.getElementById("delivery").value);
+
+                if(isNaN(price)||isNaN(qty)){
+                    document.getElementById("error").innerHTML="Select item and quantity!"
+                    return;
+                }
+
+                let subtotal=price*qty;
+                let tax=subtotal*0.05;
+                let total=subtotal+tax+delivery;
+
+                localStorage.setItem("total",total.toFixed(2));
+                localStorage.setItem("item",document.getElementById("item").options[document.getElementById("item").selectedIndex].text);
+
+                window.location.href="result.html";
+            }
+        </script>
+    </body>
+</html>

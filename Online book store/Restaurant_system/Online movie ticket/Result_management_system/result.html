@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Result</title>
+    </head>
+    <body>
+        <h2>Result</h2>
+        <p id="output"></p>
+        <button onclick="goBack()">GoBack</button>
+
+        <script>
+            let total=localStorage.getItem("total");
+            let avg=localStorage.getItem("avg");
+            let grade=localStorage.getItem("grade");
+
+            document.getElementById("output").innerHTML=
+            "Total: "+total+"<br>"+
+            "Average: "+avg+"<br>"+
+            "Grade: "+grade+"<br>";
+
+            function goBack(){
+                window.location.href="index.html"
+            }
+        </script>
+    </body>
+</html>

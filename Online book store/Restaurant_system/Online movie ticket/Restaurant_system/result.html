@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Order Result</title>
+    </head>
+    <body>
+        <h2>Order summary</h2>
+
+        <p id="output"></p>
+
+        <script>
+            let total=localStorage.getItem("total");
+            let item=localStorage.getItem("item");
+
+            document.getElementById("output").innerHTML=
+            "Item: "+item+"<br>"+
+            "Total Bill: Rs."+total;
+        </script>
+    </body>
+</html>

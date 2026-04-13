@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Grade calculator</title>
+    </head>
+    <body>
+        <h2>Enter marks</h2>
+        Maths: <input type="number" id="m1"><br><br>
+        Science: <input type="number" id="m2"><br><br>
+        English: <input type="number" id="m3"><br><br>
+
+        <button onclick="calculate()">Calculate</button>
+        <p id="error"></p>
+        <script>
+        function calculate(){
+            let m1=parseInt(document.getElementById("m1").value);
+            let m2=parseInt(document.getElementById("m2").value);
+            let m3=parseInt(document.getElementById("m3").value);
+
+            if(m1<0||m2<0||m3<0||m1>100||m2>100||m3>100){
+                document.getElementById("error").innerHTML="Invalid marks!";
+                return;
+            }
+
+            let total=m1+m2+m3;
+            let avg=total/3
+
+            let grade;
+            if(avg>=75)grade = "A";
+            else if(avg>=50)grade = "B";
+            else if(avg>=35)grade = "C";
+            else grade = "Fail";
+
+            localStorage.setItem("total",total);
+            localStorage.setItem("avg",avg.toFixed(2));
+            localStorage.setItem("grade",grade);
+
+            window.location.href="result.html";
+        }
+        </script>
+    </body>
+</html>
